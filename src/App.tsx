@@ -1,21 +1,31 @@
-import { Button } from "@/components/ui/button"
+import DesignSystem from "./DesignSystem"
+import { useState } from "react"
+import { LoadingScreen } from "@/components/LoadingScreen"
+import { GreetingScene } from "@/features/greeting/GreetingScene"
+import { GivingLetterScene } from "@/features/giving-letter/GivingLetterScene"
+import { QuizScene } from "@/features/quiz/QuizScene"
+import { UnlockLetterScene } from "@/features/unlock-letter/UnlockLetterScene"
+import { ConfessionScene } from "@/features/confession/ConfessionScene"
+import { FinalStory } from "@/features/final-story/FinalStory"
 
-export function App() {
-  return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
-  )
+const essentialOpeningAssets = [
+  "/character/background.webp",
+  "/character/flow-1-greetings.webp",
+] as const
+
+export default function App() {
+  if (window.location.pathname === "/design-system") return <DesignSystem />
+  return <LoveApp />
 }
 
-export default App
+function LoveApp() {
+  const [stage, setStage] = useState<"loading" | "greeting" | "flow-02" | "flow-03" | "flow-05" | "flow-06" | "flow-07">("loading")
+  if (stage === "loading") return <LoadingScreen assets={essentialOpeningAssets} onReady={() => setStage("greeting")} />
+  if (stage === "greeting") return <GreetingScene onContinue={() => setStage("flow-02")} />
+  if (stage === "flow-02") return <GivingLetterScene onContinue={() => setStage("flow-03")} />
+  if (stage === "flow-03") return <QuizScene onComplete={() => setStage("flow-05")} />
+  if (stage === "flow-05") return <UnlockLetterScene onContinue={() => setStage("flow-06")} />
+  if (stage === "flow-06") return <ConfessionScene onContinue={() => setStage("flow-07")} />
+  if (stage === "flow-07") return <FinalStory onReplay={() => setStage("greeting")} />
+  return <main className="app-shell" aria-label="Flow 07 placeholder" />
+}
