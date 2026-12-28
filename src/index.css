@@ -18,6 +18,8 @@ body,
 
 body { background: #fff5f8; }
 
+body,#root{overflow-x:hidden}html body #root{overflow-y:auto}.letter-reading-scene,.letter-scene,.confession-scene,.quiz-scene,.final-story-scene,.final-proposal-scene,.final-celebration-scene,.final-hug-scene,.final-ending-scene{overflow-y:auto;overscroll-behavior-y:contain}
+
 .app-shell {
   width: 100%;
   max-width: 480px;
