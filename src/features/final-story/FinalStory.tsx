@@ -6,7 +6,7 @@ import { finalStoryContent } from "./content"
 
 type Props = { onReplay: () => void }
 type State = "nervous" | "proposal" | "reaction" | "celebration" | "hug" | "hug-done" | "ending"
-const reactionCopy = [{heading:"HAHHH?!",message:"Eh, serius nih? Aku nggak salah denger kan?"},{heading:"Aku ngambek nih...",message:"Padahal aku udah latihan ngomongnya dari tadi, tauu..."},{heading:"Hmmm...",message:"Sepertinya aku harus menyusun strategi romantis yang lebih baik."}]
+const reactionCopy = [{heading:"HAHHH?!",message:"Eh, serius nih? Aku nggak salah dengar kan? Setelah semua perhatian kecil dan obrolan manis kita, kamu masih mau bikin aku deg-degan seperti ini? Jadi... sebenarnya kamu mau kasih aku kesempatan, nggak?"},{heading:"Aku ngambek nih...",message:"Padahal aku udah latihan ngomongnya dari tadi, tauu..."},{heading:"Hmmm...",message:"Sepertinya aku harus menyusun strategi romantis yang lebih baik."}]
 export function FinalStory({ onReplay }: Props) { const [state,setState]=useState<State>("nervous"); const [nervous,setNervous]=useState(0)
  const advanceNervous=()=>nervous<2?setNervous(nervous+1):setState("proposal")
  const sceneClass=state==="proposal"?"final-proposal-scene":state==="celebration"?"final-celebration-scene":state==="ending"?"final-ending-scene":"final-story-scene"

@@ -19,9 +19,9 @@ export function ConfessionScene({ onContinue }: Props) {
 
   return <main className="letter-reading-scene">
     <div className="letter-reading-content">
-      <section className="letter-paper-stage" aria-label={`Surat halaman ${page + 1} dari ${letterPages.length}`}>
+      <section className="letter-paper-stage" style={{ width: "min(94vw, 410px)", height: "min(62dvh, 500px)" }} aria-label={`Surat halaman ${page + 1} dari ${letterPages.length}`}>
         <img src="/character/letter-only.webp" alt="Kertas surat cinta dekoratif" />
-        <article className="letter-reading-copy" key={page}>
+        <article className="letter-reading-copy" style={{ left: "18%", width: "64%", transform: "none" }} key={page}>
           <h2>{current.title}</h2>
           {current.paragraphs.map((paragraph, index) => <p key={`${page}-${index}`} className={paragraph === "Aku ♡" ? "signature" : ""}>{paragraph}</p>)}
         </article>
